@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Explorer - Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Find Your Perfect Destination</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="weather.html">Weather</a>
+</nav>
+
+<div class="container">
+    <h2>Answer a few questions:</h2>
+
+    <div class="card">
+        <p>Do you prefer beaches or mountains?</p>
+        <button onclick="choose('beach')">Beaches</button>
+        <button onclick="choose('mountains')">Mountains</button>
+    </div>
+
+    <div class="card">
+        <p>Do you enjoy city life or peaceful nature?</p>
+        <button onclick="choose('city')">City</button>
+        <button onclick="choose('nature')">Nature</button>
+    </div>
+
+    <div class="card">
+        <h3>Your Recommended Destination:</h3>
+        <p id="result">Answer the questions above to get a suggestion!</p>
+        <img id="resultImage" style="max-width:100%; display:none;">
+    </div>
+</div>
+
+<script src="quiz.js"></script>
+</body>
+</html>

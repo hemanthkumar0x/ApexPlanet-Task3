@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travel Explorer</title>
+  <style>
+    /* ---- Shared simple clean styling ---- */
+    :root {
+      --primary:#007BFF;
+      --dark:#0056b3;
+      --radius:8px;
+      --shadow:0 2px 6px rgba(0,0,0,0.08);
+      --max:1100px;
+    }
+    *{box-sizing:border-box;}
+    body {
+      margin:0;
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      background:#f0f4f8;
+      color:#1d2640;
+      line-height:1.4;
+    }
+    header {
+      background: var(--primary);
+      padding: 1rem;
+      color:#fff;
+      text-align:center;
+    }
+    nav {
+      display:flex;
+      justify-content:center;
+      gap:1rem;
+      background: var(--dark);
+      flex-wrap:wrap;
+      padding:0.5rem;
+    }
+    nav a {
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      padding:6px 12px;
+      border-radius:4px;
+    }
+    nav a:hover { background: rgba(255,255,255,0.1); }
+    .wrap {
+      max-width: var(--max);
+      margin: auto;
+      padding:1rem 1rem 3rem;
+    }
+    .card {
+      background:#fff;
+      border-radius: var(--radius);
+      padding:1rem;
+      margin-bottom:1rem;
+      box-shadow: var(--shadow);
+    }
+    .flex {
+      display:flex;
+      gap:1rem;
+    }
+    .btn {
+      cursor:pointer;
+      border:none;
+      padding:8px 16px;
+      border-radius:4px;
+      background: var(--primary);
+      color:#fff;
+      font-weight:600;
+      margin-right:6px;
+    }
+    .btn-secondary {
+      background:#6c757d;
+    }
+    select, button {
+      font-size:1rem;
+    }
+    img {
+      max-width:100%;
+      border-radius:6px;
+      display:block;
+    }
+    h2 { margin-top:0; }
+    .grid {
+      display:grid;
+      gap:1rem;
+    }
+    .small {
+      font-size:0.85rem;
+      color:#555;
+    }
+    /* Responsive */
+    @media (min-width: 900px){
+      .gallery { grid-template-columns: repeat(3,1fr); }
+      .quiz-questions { display:flex; gap:1rem; }
+    }
+    @media (max-width: 899px){
+      .gallery { grid-template-columns: 1fr; }
+    }
+    .result-box {
+      margin-top:10px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .footer {
+      text-align:center;
+      padding:12px;
+      font-size:0.8rem;
+      color:#666;
+      margin-top:40px;
+    }
+    .badge {
+      background:#ffeeba;
+      padding:4px 10px;
+      border-radius:4px;
+      font-size:0.75rem;
+      display:inline-block;
+      margin-bottom:4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Travel Explorer</h1>
+    <div class="small">Simple travel site • Quiz your preference • Live weather</div>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#weather">Weather</a>
+  </nav>
+
+  <div class="wrap">
+    <!-- Home / Gallery -->
+    <section id="home">
+      <div class="card">
+        <h2>Popular Destinations</h2>
+        <p>Explore a few handpicked places. Click to learn more.</p>
+        <div class="grid gallery">
+          <!-- Paris -->
+          <div class="card">
+            <div class="badge">Paris</div>
+            <img src="https://worldinparis.com/wp-content/uploads/2022/01/View-from-the-Pantheon.jpg" alt="View from Pantheon Paris">
+            <h3>Paris, France</h3>
+            <p>The city of love with iconic landmarks, art, and cafés.</p>
+            <div class="small">Image credit: worldinparis.com</div>
+          </div>
+          <!-- Tokyo -->
+          <div class="card">
+            <div class="badge">Tokyo</div>
+            <img src="https://www.advantour.com/img/japan/images/tokyo.jpg" alt="Tokyo skyline">
+            <h3>Tokyo, Japan</h3>
+            <p>Where ultra-modern meets tradition—neon streets and temples.</p>
+            <div class="small">Image credit: advantour.com</div>
+          </div>
+          <!-- New York -->
+          <div class="card">
+            <div class="badge">New York</div>
+            <img src="https://cdn.britannica.com/61/93061-050-99147DCE/Statue-of-Liberty-Island-New-York-Bay.jpg" alt="Statue of Liberty New York">
+            <h3>New York, USA</h3>
+            <p>The city that never sleeps—skylines, culture, and energy.</p>
+            <div class="small">Image credit: britannica.com</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz">
+      <div class="card">
+        <h2>Find Your Perfect Destination</h2>
+        <p>Answer two quick questions and we'll recommend a place.</p>
+        <div class="quiz-questions">
+          <div class="card" style="flex:1;">
+            <p><strong>1. Do you prefer beaches or mountains?</strong></p>
+            <button class="btn" onclick="choose('beach')">Beaches</button>
+            <button class="btn" onclick="choose('mountains')">Mountains</button>
+          </div>
+          <div class="card" style="flex:1;">
+            <p><strong>2. City life or peaceful nature?</strong></p>
+            <button class="btn" onclick="choose('city')">City</button>
+            <button class="btn" onclick="choose('nature')">Nature</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Your Recommendation:</h3>
+          <div class="result-box">
+            <p id="result">Answer the questions above to get a suggestion!</p>
+            <img id="resultImage" style="display:none; border-radius:6px; max-width:100%;" alt="Suggested destination">
+          </div>
+        </div>
+        <div class="small">Logic: combination of preferences maps to a sample destination.</div>
+      </div>
+    </section>
+
+    <!-- Weather -->
+    <section id="weather">
+      <div class="card">
+        <h2>Live Weather for Destinations</h2>
+        <p>Select a city and fetch its current weather.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <div>
+            <label for="citySelect"><strong>City:</strong></label>
+            <select id="citySelect">
+              <option value="Paris">Paris</option>
+              <option value="Tokyo">Tokyo</option>
+              <option value="New York">New York</option>
+            </select>
+          </div>
+          <div>
+            <button class="btn" onclick="getWeather()">Get Weather</button>
+          </div>
+        </div>
+        <div class="card" id="weatherResult" style="margin-top:12px;">
+          <p>Weather info will appear here...</p>
+        </div>
+        <div class="small">Data from OpenWeather. Updated live. API key embedded.</div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © 2025 Travel Explorer • built as a demo. Images are credited above.
+    </div>
+  </div>
+
+  <script>
+    // ---- Quiz logic ----
+    let answers = [];
+    function choose(answer) {
+      // prevent more than 2
+      if (answers.length >= 2) return;
+      answers.push(answer);
+      if (answers.length === 2) {
+        let resultText = "";
+        let imageUrl = "";
+
+        if (answers.includes('beach') && answers.includes('city')) {
+          resultText = "Miami, USA - A vibrant beach city!";
+          imageUrl = "https://source.unsplash.com/600x400/?miami";
+        } 
+        else if (answers.includes('beach') && answers.includes('nature')) {
+          resultText = "Bali, Indonesia - Relaxing beaches and nature!";
+          imageUrl = "https://source.unsplash.com/600x400/?bali";
+        } 
+        else if (answers.includes('mountains') && answers.includes('nature')) {
+          resultText = "Swiss Alps, Switzerland - Breathtaking mountain views!";
+          imageUrl = "https://source.unsplash.com/600x400/?swiss,alps";
+        } 
+        else {
+          resultText = "Tokyo, Japan - A perfect city escape!";
+          imageUrl = "https://source.unsplash.com/600x400/?tokyo";
+        }
+
+        document.getElementById("result").innerText = resultText;
+        const img = document.getElementById("resultImage");
+        img.src = imageUrl;
+        img.style.display = "block";
+      }
+    }
+
+    // ---- Weather logic ----
+    async function getWeather() {
+      const city = document.getElementById("citySelect").value;
+      const apiKey = "230e7a6d9fed772241917a0b62237a90"; // provided key
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`;
+
+      const resultDiv = document.getElementById("weatherResult");
+      resultDiv.innerHTML = "<p>Loading...</p>";
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("City not found or network error");
+        const data = await res.json();
+        resultDiv.innerHTML = `
+          <h3>${data.name}</h3>
+          <p><strong>Temperature:</strong> ${data.main.temp}°C</p>
+          <p><strong>Weather:</strong> ${data.weather[0].description}</p>
+          <p><strong>Humidity:</strong> ${data.main.humidity}%</p>
+          <p><strong>Wind:</strong> ${data.wind.speed} m/s</p>
+        `;
+      } catch (err) {
+        resultDiv.innerHTML = `<p style="color:#b00;">Error fetching weather data. ${err.message}</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
